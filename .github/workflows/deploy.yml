@@ -27,14 +27,32 @@ permissions:
   contents: read
   pages: write
   id-token: write
-
-# Let the weekly data commit and a manual run queue rather than cancel each other.
-concurrency:
-  group: pages
-  cancel-in-progress: false
+  deployments: read   # the deploy job's "is the live site already newer" check
 
 jobs:
+  # A push is code, and code has to pass before it ships — this workflow published a red suite
+  # three times in August because nothing stood between them.
+  #
+  # A dispatch is deliberately not gated. update-data.yml publishes the weekly episode by
+  # dispatching this workflow, and a red suite there would withhold a new episode over a fault
+  # that has nothing to do with it — the same trade the staleness check in update-data.yml
+  # already refuses to make, for the same reason. It doubles as the manual escape hatch:
+  # `gh workflow run deploy.yml` still ships when you know why the suite is red.
+  test:
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/test.yml
+    # A called workflow inherits the caller's token. The suite needs to read the repo, not to
+    # publish Pages or mint an OIDC token, so it doesn't get the two write scopes above.
+    permissions:
+      contents: read
+
   build:
+    # A skipped `needs` skips everything downstream by default, so without this condition a
+    # dispatch would build nothing at all and the weekly publish would silently stop — which is
+    # the bug this whole chain was built to fix. `!cancelled()` rather than `always()` so
+    # cancelling the run actually cancels it.
+    needs: test
+    if: ${{ !cancelled() && (needs.test.result == 'success' || needs.test.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -59,10 +77,40 @@ jobs:
 
   deploy:
     needs: build
+    # Needed for the same reason as build's condition. The default check on a job is that every
+    # job upstream of it succeeded, not just the one it names, so on a dispatch the skipped
+    # `test` job would skip this one too: a green run that publishes nothing.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    # Only the publish step holds the lock. At workflow level it also covered the suite, so a
+    # weekly dispatch could sit behind a push's 4-minute test run, and GitHub keeps only one
+    # pending run per group: a second push in that window would replace the waiting dispatch.
+    # Queue rather than cancel, so a data deploy and a manual run don't cancel each other.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # A push waits about 4 minutes for its tests; a dispatch doesn't. So on a Wednesday a push
+      # made just before the data commit can reach this step after the dispatch has published
+      # the data, and would replace the live site with an older commit that lacks the episode.
+      # Publish only if the live site isn't already ahead of this commit. This runs under the
+      # lock above, so no other deploy can land between the check and the publish.
+      # ponytail: reads the newest github-pages deployment whatever its outcome; a failed newer
+      # deploy would make this skip too. Filter by deployment status if that ever happens.
+      - name: Skip if the live site is already newer than this commit
+        id: fresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          live=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1" --jq '.[0].sha // empty')
+          if [ -n "$live" ] && [ "$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$live" --jq .status)" = ahead ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::The live site ($live) is already ahead of $GITHUB_SHA, so this run publishes nothing."
+          fi
+
       - id: deployment
+        if: steps.fresh.outputs.skip != 'true'
         uses: actions/deploy-pages@v4
