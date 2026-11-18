@@ -1874,7 +1874,7 @@
  },
  "comic book review": {
   "type": "topic",
-  "episodes": 2
+  "episodes": 3
  },
  "comic book reviews": {
   "type": "topic",
@@ -2943,7 +2943,7 @@
  },
  "elsa charretier": {
   "type": "creator",
-  "episodes": 1
+  "episodes": 2
  },
  "embroideries": {
   "type": "series",
@@ -4201,7 +4201,7 @@
  },
  "image comics": {
   "type": "publisher",
-  "episodes": 28
+  "episodes": 29
  },
  "immortal hulk": {
   "type": "series",
@@ -5369,7 +5369,7 @@
  },
  "matt fraction": {
   "type": "topic",
-  "episodes": 1
+  "episodes": 2
  },
  "matt hollingsworth": {
   "type": "creator",
@@ -5955,6 +5955,10 @@
   "type": "series",
   "episodes": 1,
   "series": "Nodame Cantabile"
+ },
+ "noir comics": {
+  "type": "topic",
+  "episodes": 1
  },
  "noir: a collection of crime comics": {
   "type": "series",
