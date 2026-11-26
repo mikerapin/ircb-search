@@ -35,6 +35,10 @@
   "episodes": 1,
   "series": "13th Moon Halloween Anthology"
  },
+ "1989nk": {
+  "type": "topic",
+  "episodes": 1
+ },
  "1990s": {
   "type": "topic",
   "episodes": 1
@@ -3377,6 +3381,14 @@
   "type": "topic",
   "episodes": 1
  },
+ "free comic books": {
+  "type": "topic",
+  "episodes": 1
+ },
+ "free comics": {
+  "type": "topic",
+  "episodes": 1
+ },
  "free for all": {
   "type": "series",
   "episodes": 2,
@@ -3764,7 +3776,7 @@
  },
  "gumroad": {
   "type": "topic",
-  "episodes": 1
+  "episodes": 2
  },
  "gunpla": {
   "type": "topic",
@@ -4360,6 +4372,10 @@
   "episodes": 1,
   "series": "It’s All Greek"
  },
+ "itch.io": {
+  "type": "topic",
+  "episodes": 1
+ },
  "ivan fiorelli": {
   "type": "topic",
   "episodes": 1
@@ -4659,7 +4675,7 @@
  },
  "kickstarter": {
   "type": "topic",
-  "episodes": 36,
+  "episodes": 37,
   "review": "may be a comic — a mention string starts with this"
  },
  "kid lobotomy": {
@@ -7903,6 +7919,11 @@
   "episodes": 1,
   "series": "The Baker and the Bard: A Cozy Fantasy Adventure"
  },
+ "the baker’s witch": {
+  "type": "series",
+  "episodes": 1,
+  "series": "The Baker’s Witch"
+ },
  "the best we could do: an illustrated memoir": {
   "type": "series",
   "episodes": 1,
@@ -8471,6 +8492,11 @@
   "type": "series",
   "episodes": 1,
   "series": "The Space Between"
+ },
+ "the spicy ninja scrolls": {
+  "type": "topic",
+  "episodes": 1,
+  "review": "may be a comic — a mention string starts with this"
  },
  "the star wars": {
   "type": "series",
