@@ -337,6 +337,11 @@
   "type": "topic",
   "episodes": 2
  },
+ "alien vs x-men": {
+  "type": "series",
+  "episodes": 1,
+  "series": "Alien vs. X-Men"
+ },
  "alien vs. x-men": {
   "type": "series",
   "episodes": 1,
@@ -714,7 +719,7 @@
  },
  "avx": {
   "type": "topic",
-  "episodes": 1
+  "episodes": 2
  },
  "ax-weilder jon": {
   "type": "topic",
@@ -971,6 +976,11 @@
  "becky cloonan": {
   "type": "creator",
   "episodes": 1
+ },
+ "bedford street": {
+  "type": "series",
+  "episodes": 1,
+  "series": "Bedford Street"
  },
  "beetle and the hollowbones": {
   "type": "series",
@@ -1590,6 +1600,11 @@
  "chahu": {
   "type": "topic",
   "episodes": 1
+ },
+ "chainkata": {
+  "type": "series",
+  "episodes": 1,
+  "series": "Chainkata"
  },
  "chainsaw man": {
   "type": "series",
@@ -3142,7 +3157,7 @@
  },
  "fantagraphics": {
   "type": "publisher",
-  "episodes": 8
+  "episodes": 9
  },
  "fantastic four": {
   "type": "series",
@@ -3610,6 +3625,7 @@
   "type": "franchise",
   "episodes": 2,
   "spans": [
+   "Godzilla (Kai-Sei Era): End of the Reign",
    "Godzilla Monsterpiece Theater: Roar of the Worlds",
    "Godzilla vs America: Chicago",
    "Godzilla vs. The Marvel Universe",
@@ -3620,6 +3636,11 @@
    "Godzilla: War for Humanity",
    "Godzilla’s Monsterpiece Theatre"
   ]
+ },
+ "godzilla (kai-sei era)": {
+  "type": "topic",
+  "episodes": 1,
+  "review": "may be a comic — a mention string starts with this"
  },
  "godzilla vs america: boston": {
   "type": "topic",
@@ -5605,7 +5626,7 @@
  },
  "momo": {
   "type": "series",
-  "episodes": 1,
+  "episodes": 2,
   "series": "Momo"
  },
  "money shot": {
@@ -9062,6 +9083,11 @@
  "video games": {
   "type": "topic",
   "episodes": 2
+ },
+ "viking moon": {
+  "type": "series",
+  "episodes": 1,
+  "series": "Viking Moon"
  },
  "villains": {
   "type": "topic",
