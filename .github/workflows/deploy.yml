@@ -27,7 +27,6 @@ permissions:
   contents: read
   pages: write
   id-token: write
-  deployments: read   # the deploy job's "is the live site already newer" check
 
 jobs:
   # A push is code, and code has to pass before it ships — this workflow published a red suite
@@ -93,22 +92,24 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # A push waits about 4 minutes for its tests; a dispatch doesn't. So on a Wednesday a push
-      # made just before the data commit can reach this step after the dispatch has published
-      # the data, and would replace the live site with an older commit that lacks the episode.
-      # Publish only if the live site isn't already ahead of this commit. This runs under the
-      # lock above, so no other deploy can land between the check and the publish.
-      # ponytail: reads the newest github-pages deployment whatever its outcome; a failed newer
-      # deploy would make this skip too. Filter by deployment status if that ever happens.
-      - name: Skip if the live site is already newer than this commit
+      # A push waits about 4 minutes for its tests; a dispatch doesn't. So a push made just before
+      # the Wednesday data commit could reach this step after the dispatch has published the data,
+      # and would replace the live site with an older commit that lacks the episode. So a push
+      # publishes only while its commit is still the tip of main; otherwise it defers to whatever
+      # publishes main's tip next: the newer push's run, or the data dispatch, which builds the tip.
+      # Trade-off: if that newer push fails its tests, nothing publishes this one either until main
+      # is green again or a dispatch runs. The site lags rather than going backward. A dispatch
+      # always publishes. If the lookup fails, the step fails and nothing ships.
+      - name: Skip a push that main has moved past
         id: fresh
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          live=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1" --jq '.[0].sha // empty')
-          if [ -n "$live" ] && [ "$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$live" --jq .status)" = ahead ]; then
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$tip" != "$GITHUB_SHA" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::The live site ($live) is already ahead of $GITHUB_SHA, so this run publishes nothing."
+            echo "::notice::main has moved on to $tip, so this run publishes nothing. That commit's own run, or the data dispatch, publishes it."
           fi
 
       - id: deployment
