@@ -1,13 +1,23 @@
 name: Run tests
 
+# No `push:` trigger. deploy.yml calls this as a reusable workflow before it publishes a push,
+# so a push to main runs the suite through that path — adding `push` here as well would run the
+# whole 3m38s of it twice for every commit.
+#
+# The visible consequence: a main push no longer produces a "Run tests" row of its own in
+# `gh run list`. Its jobs are nested inside that push's "Deploy to Pages" run. Pull requests
+# still get their own row.
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_call:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: that label moved to Ubuntu 26.04, which the locked Playwright
+    # (1.60) can't install browsers on, so the suite failed before running a test.
+    # ponytail: pin, not an upgrade. Move to ubuntu-latest once Playwright is bumped to a
+    # release that supports the newer image.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
 
