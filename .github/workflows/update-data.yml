@@ -30,11 +30,11 @@ jobs:
       # when it is *created*, and GitHub has queued these for as long as 16 hours — on
       # 2026-10-22 the Wednesday run started after the Thursday backstop had already pushed,
       # committed onto the SHA it was pinned to, and lost the push as a non-fast-forward.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: main
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: 'pip'
@@ -64,7 +64,7 @@ jobs:
       # artifact and not in the tree. So the numbering needs a build on each side of it: one
       # to give it the feed to align against, one so the rows it writes actually attach to
       # the data this job commits.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
