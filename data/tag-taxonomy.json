@@ -113,6 +113,11 @@
   "episodes": 1,
   "series": "A Frog in the Fall"
  },
+ "a garden of spheres book 1": {
+  "type": "series",
+  "episodes": 1,
+  "series": "A Garden of Spheres"
+ },
  "a girl called echo": {
   "type": "series",
   "episodes": 1,
@@ -2678,7 +2683,7 @@
  },
  "disney": {
   "type": "topic",
-  "episodes": 3
+  "episodes": 4
  },
  "disney manga": {
   "type": "publisher",
@@ -2774,7 +2779,7 @@
  },
  "doom patrol": {
   "type": "series",
-  "episodes": 5,
+  "episodes": 6,
   "series": "Doom Patrol"
  },
  "doug braithwaite": {
@@ -3331,6 +3336,11 @@
  "fool knight": {
   "type": "topic",
   "episodes": 1
+ },
+ "fool night": {
+  "type": "series",
+  "episodes": 1,
+  "series": "Fool Night"
  },
  "footnotes in gaza": {
   "type": "series",
@@ -4758,7 +4768,7 @@
  },
  "klaus": {
   "type": "series",
-  "episodes": 1,
+  "episodes": 2,
   "series": "Klaus"
  },
  "knitting": {
@@ -5265,6 +5275,11 @@
   "type": "series",
   "episodes": 1,
   "series": "MALAYA: Filipino Anticolonial Dark Fantasy"
+ },
+ "maleficent": {
+  "type": "series",
+  "episodes": 1,
+  "series": "Maleficent"
  },
  "man of steel": {
   "type": "series",
@@ -8058,6 +8073,11 @@
   "type": "series",
   "episodes": 1,
   "series": "The Displaced"
+ },
+ "the dissidents": {
+  "type": "series",
+  "episodes": 1,
+  "series": "The Dissidents"
  },
  "the dragon prince": {
   "type": "series",
