@@ -21,6 +21,11 @@
   "episodes": 2,
   "series": "007"
  },
+ "12 foot skeleton": {
+  "type": "series",
+  "episodes": 1,
+  "series": "12 Foot Skeleton"
+ },
  "123 go publications": {
   "type": "publisher",
   "episodes": 1
@@ -794,6 +799,11 @@
  "bargain bin": {
   "type": "topic",
   "episodes": 1
+ },
+ "bartlet fairy basslet": {
+  "type": "series",
+  "episodes": 1,
+  "series": "Bartlet Fairy Basslet"
  },
  "baseball": {
   "type": "topic",
@@ -1902,7 +1912,7 @@
  },
  "comic book reviews": {
   "type": "topic",
-  "episodes": 2
+  "episodes": 3
  },
  "comic book time machine": {
   "type": "topic",
@@ -4166,6 +4176,11 @@
   "episodes": 1,
   "series": "Hunt for the Skinwalker"
  },
+ "hunter x hunter": {
+  "type": "series",
+  "episodes": 1,
+  "series": "Hunter x Hunter"
+ },
  "i am a cat barista": {
   "type": "series",
   "episodes": 1,
@@ -4498,6 +4513,11 @@
   "type": "series",
   "episodes": 1,
   "series": "JLA/Doom Patrol Special"
+ },
+ "joe and azat": {
+  "type": "series",
+  "episodes": 1,
+  "series": "Joe and Azat"
  },
  "joe rogan": {
   "type": "topic",
@@ -6410,6 +6430,11 @@
  "piccolo": {
   "type": "topic",
   "episodes": 1
+ },
+ "pilgrim: a cat comic memoir": {
+  "type": "series",
+  "episodes": 1,
+  "series": "Pilgrim: A Cat Comic Memoir"
  },
  "pilu of the woods": {
   "type": "series",
@@ -9025,6 +9050,11 @@
   "type": "series",
   "episodes": 1,
   "series": "Until We Meet Again"
+ },
+ "upgrade soul": {
+  "type": "series",
+  "episodes": 1,
+  "series": "Upgrade Soul"
  },
  "usagi yojimbo": {
   "type": "series",
