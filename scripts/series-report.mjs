@@ -104,7 +104,7 @@ out.push("");
 for (const [a, b] of near.slice(0, 40)) out.push(`- \`${a}\`  ↔  \`${b}\``);
 out.push("");
 
-const REPORT = "/Users/mike/Library/CloudStorage/Dropbox/Keep/claudeOS/ircb/specs/search-redesign/series-normalization-report.md";
+const REPORT = "/Users/mike/claudeOS/manager/ircb/specs/search-redesign/series-normalization-report.md";
 writeFileSync(REPORT, out.join("\n"));
 console.log(`raw ${raw.size} → normalized ${rows.length} (folded ${raw.size - rows.length}); near-miss pairs ${near.length}`);
 await vite.close();

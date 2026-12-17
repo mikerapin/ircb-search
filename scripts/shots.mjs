@@ -16,11 +16,11 @@
  */
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
-const require = createRequire("/Users/mike/sites/ircb-search/");
+const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
 const BASE = process.argv[2] ?? "http://localhost:5190";
-const OUT = process.argv[3] ?? "/Users/mike/Library/CloudStorage/Dropbox/Keep/claudeOS/ircb/specs/search-redesign/qa/shots";
+const OUT = process.argv[3] ?? "/Users/mike/claudeOS/manager/ircb/specs/search-redesign/qa/shots";
 const SCALE = Number(process.argv[4] ?? 1);
 mkdirSync(OUT, { recursive: true });
 
