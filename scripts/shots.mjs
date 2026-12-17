@@ -20,7 +20,8 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
 const BASE = process.argv[2] ?? "http://localhost:5190";
-const OUT = process.argv[3] ?? "/Users/mike/claudeOS/manager/ircb/specs/search-redesign/qa/shots";
+// Dated folder: the notes repo ignores qa/*/shots/, so a default run never gets committed there.
+const OUT = process.argv[3] ?? `/Users/mike/claudeOS/manager/ircb/specs/search-redesign/qa/${new Date().toISOString().slice(0, 10)}/shots`;
 const SCALE = Number(process.argv[4] ?? 1);
 mkdirSync(OUT, { recursive: true });
 
