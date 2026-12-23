@@ -4211,6 +4211,10 @@
   "episodes": 1,
   "series": "I Heart Skull Crusher!"
  },
+ "i want to eat your pancreas": {
+  "type": "topic",
+  "episodes": 1
+ },
  "iban coello": {
   "type": "topic",
   "episodes": 1
@@ -5124,6 +5128,10 @@
   "episodes": 1,
   "series": "Loot"
  },
+ "lord of the flies": {
+  "type": "topic",
+  "episodes": 1
+ },
  "lord of the rings": {
   "type": "series",
   "episodes": 2,
@@ -5317,7 +5325,7 @@
  },
  "manga": {
   "type": "topic",
-  "episodes": 38
+  "episodes": 39
  },
  "manga discussion": {
   "type": "topic",
@@ -5788,6 +5796,10 @@
   "episodes": 1,
   "series": "Mr. Muffins: Defender of the Stars by Ben Kahn & Georgeo Brooks"
  },
+ "msu comics forum in feb": {
+  "type": "topic",
+  "episodes": 1
+ },
  "mtv": {
   "type": "topic",
   "episodes": 1
@@ -6195,6 +6207,10 @@
  "optimus prime": {
   "type": "topic",
   "episodes": 2
+ },
+ "opus": {
+  "type": "topic",
+  "episodes": 1
  },
  "oracle": {
   "type": "topic",
@@ -6641,6 +6657,10 @@
   "type": "creator",
   "episodes": 1
  },
+ "rampant swine": {
+  "type": "topic",
+  "episodes": 1
+ },
  "ran and the gray world": {
   "type": "series",
   "episodes": 1,
@@ -6663,7 +6683,7 @@
  },
  "reading challenge": {
   "type": "topic",
-  "episodes": 9
+  "episodes": 10
  },
  "reading comics": {
   "type": "topic",
@@ -7314,6 +7334,10 @@
   "type": "series",
   "episodes": 1,
   "series": "Soft"
+ },
+ "solanin": {
+  "type": "topic",
+  "episodes": 1
  },
  "solo": {
   "type": "topic",
@@ -9552,6 +9576,11 @@
   "type": "series",
   "episodes": 1,
   "series": "X-Men Red"
+ },
+ "x-o manowar": {
+  "type": "series",
+  "episodes": 1,
+  "series": "X-O Manowar"
  },
  "ya comics": {
   "type": "topic",
