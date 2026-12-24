@@ -269,7 +269,8 @@ test("episode page is axe clean with no console errors", async ({ page }) => {
 });
 
 test("the jump control plays in the page, not off to another site", async ({ page }) => {
-  await openNewestEpisode(page);
+  // Not the newest: its comics carry no timestamps, so no jump, until the upstream table catches up.
+  await page.goto("/#/ep/" + encodeURIComponent(await pickEpisode(page, "plain")));
   const jump = page.locator("#readalong button.ts[data-act=cut]").first();
   await expect(jump).toBeVisible();
   // It used to be a link back to the page you were already on, then a link off to Simplecast.

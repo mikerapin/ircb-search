@@ -29,7 +29,7 @@ test("hero links to a real episode and counts are honest", async ({ page }) => {
   // Runtime sits between the date and the comic count now. Optional in the pattern because
   // not every episode has one, and the hero falls back to the newest record either way.
   await expect(page.locator(".hero-side .micro"))
-    .toContainText(/\w{3} \d+, \d{4}( · \d+:\d\d)? · \d+ comics? indexed/);
+    .toContainText(/\w{3} \d+, \d{4}( · \d+(:\d\d){1,2})? · \d+ comics? indexed/);
   await expect(page.locator(".sfx")).toContainText(/[\d,]+ comics!/);
   await page.locator(".big-play").click();
   await expect(page).toHaveURL(/#\/ep\//);
