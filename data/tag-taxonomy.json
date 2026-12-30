@@ -128,6 +128,10 @@
   "episodes": 1,
   "series": "A Girl Called Echo Omnibus"
  },
+ "a mischief of magpies": {
+  "type": "topic",
+  "episodes": 1
+ },
  "a neverending adventure": {
   "type": "topic",
   "episodes": 1
@@ -2392,7 +2396,7 @@
  },
  "daystar": {
   "type": "series",
-  "episodes": 1,
+  "episodes": 2,
   "series": "Daystar"
  },
  "daytripper": {
@@ -2999,7 +3003,7 @@
  },
  "endeavour": {
   "type": "series",
-  "episodes": 1,
+  "episodes": 2,
   "series": "Endeavour"
  },
  "endings": {
@@ -4211,6 +4215,10 @@
   "episodes": 1,
   "series": "I Heart Skull Crusher!"
  },
+ "i reincarnated as myself like always": {
+  "type": "topic",
+  "episodes": 1
+ },
  "i want to eat your pancreas": {
   "type": "topic",
   "episodes": 1
@@ -5244,7 +5252,7 @@
  },
  "mad dog morgan": {
   "type": "series",
-  "episodes": 1,
+  "episodes": 2,
   "series": "Mad Dog Morgan"
  },
  "madam satan": {
@@ -6552,7 +6560,7 @@
  },
  "princess jellyfish": {
   "type": "series",
-  "episodes": 1,
+  "episodes": 2,
   "series": "Princess Jellyfish"
  },
  "priya puts herself first": {
@@ -8186,6 +8194,10 @@
   "episodes": 1,
   "series": "The Fourth Father"
  },
+ "the fury of firestorm": {
+  "type": "topic",
+  "episodes": 1
+ },
  "the ghost in you": {
   "type": "series",
   "episodes": 1,
@@ -8332,7 +8344,7 @@
  },
  "the lucky devils": {
   "type": "series",
-  "episodes": 1,
+  "episodes": 2,
   "series": "The Lucky Devils"
  },
  "the magicians": {
@@ -8434,6 +8446,10 @@
   "type": "series",
   "episodes": 1,
   "series": "The Order of the Nun-Ya Kickstarter"
+ },
+ "the patron": {
+  "type": "topic",
+  "episodes": 1
  },
  "the phantom of the opera": {
   "type": "topic",
