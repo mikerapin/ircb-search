@@ -36,11 +36,13 @@ Writes data/episode-numbers.csv, which is checked in and reviewable in a diff so
 never needs a live Sheets dependency.
 """
 import csv
+import html
 import json
 import re
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.parse import unquote
 
 import xml.etree.ElementTree as ET
 
@@ -102,16 +104,38 @@ def _rows_from_xlsx(xlsx):
     return out
 
 
+def _error_text(body, url):
+    """What an error page says, on one line, with nothing from the secret URL left in it.
+
+    The log is public. GitHub masks the secret only where it appears whole, and a page can
+    quote the token or the deployment id by itself.
+    """
+    page = re.sub(r"(?is)<(script|style)\b.*?</\1>|<[^>]+>", " ", body.decode("utf-8", "replace"))
+    text = " ".join(html.unescape(page).split())
+    for part in sorted(re.split(r"[/?&=]", url), key=len, reverse=True):
+        if len(part) >= 8:
+            for form in {part, unquote(part)}:
+                text = text.replace(form, "***")
+    return text[:300] or "empty response"
+
+
 def _rows_from_webapp(url):
     """The same rows from scripts/schedule-webapp.gs.
 
     An Apps Script web app cannot set an HTTP status, so a refused token or a lost share
     arrives as a 200 carrying {"error": ...}. Reading that as a sheet with no rows in it
     would write an empty CSV and drop every episode number the site has, so it stops here.
+
+    A real HTTP error is Google's, not the script's, and only its page says which kind. It was
+    a bare "400: Bad Request" in the log from 2026-12-16, which nobody could act on.
     """
+    import urllib.error
     import urllib.request
-    with urllib.request.urlopen(url, timeout=60) as resp:
-        payload = json.loads(resp.read())
+    try:
+        with urllib.request.urlopen(url, timeout=60) as resp:
+            payload = json.loads(resp.read())
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"schedule web app: HTTP {e.code}, {_error_text(e.read(), url)}") from None
     if "error" in payload:
         raise SystemExit(f"schedule web app: {payload['error']}")
     # .get: a deployment older than the Release column sends none, and still numbers by lag.
@@ -362,6 +386,13 @@ def selfcheck():
         pass
     else:
         raise AssertionError("a passed Release date with no episode on it must fail check()")
+
+    # An error page has to explain itself without printing the secret.
+    url = "https://script.google.com/macros/s/AKfycbDEPLOYMENT/exec?token=s3cr3t%2Btoken"
+    said = _error_text(b"<style>p{}</style><p>Sorry, unable to open the file.</p>"
+                       b"<a href='#'>AKfycbDEPLOYMENT s3cr3t+token s3cr3t%2Btoken</a>", url)
+    assert said == "Sorry, unable to open the file. *** *** ***", said
+    assert _error_text(b"", url) == "empty response"
     print("selfcheck ok")
 
 
