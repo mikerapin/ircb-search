@@ -129,8 +129,9 @@
   "series": "A Girl Called Echo Omnibus"
  },
  "a mischief of magpies": {
-  "type": "topic",
-  "episodes": 1
+  "type": "series",
+  "episodes": 1,
+  "series": "A Mischief of Magpies"
  },
  "a neverending adventure": {
   "type": "topic",
@@ -4216,12 +4217,14 @@
   "series": "I Heart Skull Crusher!"
  },
  "i reincarnated as myself like always": {
-  "type": "topic",
-  "episodes": 1
+  "type": "series",
+  "episodes": 1,
+  "series": "I Reincarnated As Myself Like Always!"
  },
  "i want to eat your pancreas": {
-  "type": "topic",
-  "episodes": 1
+  "type": "series",
+  "episodes": 1,
+  "series": "I Want to Eat Your Pancreas"
  },
  "iban coello": {
   "type": "topic",
@@ -5138,7 +5141,8 @@
  },
  "lord of the flies": {
   "type": "topic",
-  "episodes": 1
+  "episodes": 1,
+  "review": "may be a comic — a mention string starts with this"
  },
  "lord of the rings": {
   "type": "series",
@@ -6217,8 +6221,9 @@
   "episodes": 2
  },
  "opus": {
-  "type": "topic",
-  "episodes": 1
+  "type": "series",
+  "episodes": 1,
+  "series": "Opus"
  },
  "oracle": {
   "type": "topic",
@@ -6666,8 +6671,9 @@
   "episodes": 1
  },
  "rampant swine": {
-  "type": "topic",
-  "episodes": 1
+  "type": "series",
+  "episodes": 1,
+  "series": "Rampant Swine"
  },
  "ran and the gray world": {
   "type": "series",
@@ -7344,8 +7350,9 @@
   "series": "Soft"
  },
  "solanin": {
-  "type": "topic",
-  "episodes": 1
+  "type": "series",
+  "episodes": 1,
+  "series": "Solanin"
  },
  "solo": {
   "type": "topic",
@@ -8195,8 +8202,9 @@
   "series": "The Fourth Father"
  },
  "the fury of firestorm": {
-  "type": "topic",
-  "episodes": 1
+  "type": "series",
+  "episodes": 1,
+  "series": "The Fury of Firestorm"
  },
  "the ghost in you": {
   "type": "series",
@@ -8448,8 +8456,9 @@
   "series": "The Order of the Nun-Ya Kickstarter"
  },
  "the patron": {
-  "type": "topic",
-  "episodes": 1
+  "type": "series",
+  "episodes": 1,
+  "series": "The Patron"
  },
  "the phantom of the opera": {
   "type": "topic",
