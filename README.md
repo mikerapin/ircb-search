@@ -83,8 +83,9 @@ npm run build            # → public/d/*.json, the chunks the app loads
 
 The upstream tables come from a cron job that sometimes skips a week. To cover that,
 `export_data.py` also adds any RSS episode the table doesn't have yet, keyed by its RSS guid,
-the same ID the table uses once it catches up. Those episodes take their comics from the show
-notes.
+the same ID the table uses once it catches up. Those episodes take their comics from the
+timestamps in their show notes (`show_notes.py`) until the table has them. A late table is then
+only a warning on the run; the job fails when a missing episode's notes had no timestamps to read.
 
 `update-data.yml` runs Wednesday 17:00 UTC, an hour after the upstream job, and Thursday
 03:00 UTC as a backstop. It commits the result and then dispatches `deploy.yml`. The dispatch
@@ -140,7 +141,8 @@ the secret doesn't change.
 
 After changing the matching rules, run `python scripts/schedule_numbers.py --selfcheck`.
 
-**Alerts.** If the refresh fails, the job logs a warning and keeps the committed CSV.
+**Alerts.** If the refresh fails, the job logs a warning, with what Google's error page said and
+the secret removed, and keeps the committed CSV.
 `export_data.py --check-numbers` then fails the job once two or more episodes have aired since
 the CSV's newest row. One is normal, so a broken refresh can go a week before the job fails.
 
