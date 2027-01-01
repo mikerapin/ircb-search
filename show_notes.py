@@ -2,7 +2,7 @@
 """Read the comics and their minutes out of an episode's own show notes.
 
 Used by `export_data.py` for an episode the upstream table has not reached yet. The table is
-built from these same notes, by a weekly job in sshugars/ircb on someone else's machine, so
+built from these same notes, by a weekly GitHub Action in mikerapin/ircb-parsed-notes, so
 when that job is late the comics are already sitting in the feed:
 
     <li>00:07:42 - Endeavour</li><li>00:55:31 - Discord Picks</li><li>01:13:14 - Wrap</li>
@@ -21,12 +21,14 @@ import re
 from panel_line import BLOCK, TAG
 
 STAMP = re.compile(r"^\s*(\d{1,2}(?::\d{1,2}){1,2})\s*[-–—]\s*(.+?)\s*$")
+# Headings the table keeps as comics, so export_data.py drops them from its rows too.
+TABLE_HEADINGS = r"honou?rable mentions?|\bupdate$"
 NOT_A_COMIC = re.compile("|".join((
     r"last week in comics", r"intro", r"\bstart\b", r"wrap", r"credits", r"picks",
     r"interview with", r"chatting with", r"ircb", r"kickstarters", r"top of (?:our|the|your) pile",
     r"west michigan weather watch", r"big news", r"\bbreak\b", r"podcast", r"reading", r"warning",
     r"listener", r"been digging",
-    r"honou?rable mentions?", r"\bupdate$",
+    TABLE_HEADINGS,
 )), re.I)
 
 

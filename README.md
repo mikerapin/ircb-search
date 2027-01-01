@@ -72,7 +72,8 @@ The audio tests play generated silence, so test runs don't add to the download c
 
 ## Data updates
 
-Public episodes and comics come from [sshugars/ircb](https://github.com/sshugars/ircb).
+Public episodes and comics come from [mikerapin/ircb-parsed-notes](https://github.com/mikerapin/ircb-parsed-notes), a fork of
+[sshugars/ircb](https://github.com/sshugars/ircb) that updates its tables with a GitHub Action.
 Patreon-only episodes come from the IRCB Secret Feed.
 
 ```bash
@@ -81,13 +82,13 @@ npm run export:patreon   # fetch_patreon.py → data/patreon.json
 npm run build            # → public/d/*.json, the chunks the app loads
 ```
 
-The upstream tables come from a cron job that sometimes skips a week. To cover that,
+The table update can run late or fail. To cover that,
 `export_data.py` also adds any RSS episode the table doesn't have yet, keyed by its RSS guid,
 the same ID the table uses once it catches up. Those episodes take their comics from the
 timestamps in their show notes (`show_notes.py`) until the table has them. A late table is then
 only a warning on the run; the job fails when a missing episode's notes had no timestamps to read.
 
-`update-data.yml` runs Wednesday 17:00 UTC, an hour after the upstream job, and Thursday
+`update-data.yml` runs Wednesday 17:00 UTC, four hours after the first table run, and Thursday
 03:00 UTC as a backstop. It commits the result and then dispatches `deploy.yml`. The dispatch
 is required, because pushes made with `GITHUB_TOKEN` don't trigger `on: push` workflows.
 
